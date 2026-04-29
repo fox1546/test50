@@ -29,7 +29,7 @@ GameLogic::GameLogic()
     , m_holeHeight(0)
 {
     m_config.bgColor = RGB(0, 128, 0);
-    wcscpy_s(m_config.bgColorName, L"绿色");
+    wcscpy_s(m_config.bgColorName, L"lvse");
     m_config.holeCount = 9;
     m_config.totalMoles = 20;
     m_config.frequencySeconds = 2;
@@ -136,7 +136,7 @@ void GameLogic::StartGame()
 
     SetTimer(m_hWnd, WM_GAME_TIMER, GAME_TIMER_ELAPSE, NULL);
 
-    Invalidatergn(m_hWnd, NULL, TRUE);
+    InvalidateRect(m_hWnd, NULL, TRUE);
 }
 
 void GameLogic::PauseGame()
@@ -642,7 +642,6 @@ void GameLogic::DrawHitEffect(HDC hdc, int effectIndex)
 {
     HitEffect& effect = m_hitEffects[effectIndex];
     
-    int alpha = 255 - (effect.frame * 255 / HIT_EFFECT_FRAMES);
     int size = 20 + effect.frame * 3;
 
     HPEN hPen = CreatePen(PS_SOLID, 2, RGB(255, 215, 0));
@@ -668,7 +667,7 @@ void GameLogic::DrawHitEffect(HDC hdc, int effectIndex)
 void GameLogic::DrawScore(HDC hdc)
 {
     wchar_t buffer[256];
-    swprintf_s(buffer, L"分数: %d  |  命中: %d  |  未命中: %d  |  剩余地鼠: %d", 
+    swprintf_s(buffer, L"Score: %d  |  Hits: %d  |  Miss: %d  |  Left: %d", 
         m_score, m_hits, m_misses, m_remainingMoles);
 
     RECT textRect;
@@ -679,7 +678,7 @@ void GameLogic::DrawScore(HDC hdc)
 
     HFONT hFont = CreateFont(20, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
         DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-        DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, L"微软雅黑");
+        DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, L"Microsoft YaHei");
 
     HFONT hOldFont = (HFONT)SelectObject(hdc, hFont);
     SetTextColor(hdc, RGB(255, 255, 255));
@@ -707,13 +706,8 @@ void GameLogic::ShowGameOverDialog()
         accuracy = m_hits * 100 / (m_hits + m_misses);
     }
     
-    swprintf_s(buffer, 
-        L"游戏结束！\n\n"
-        L"最终分数: %d\n"
-        L"命中次数: %d\n"
-        L"未命中次数: %d\n"
-        L"命中率: %d%%\n",
+    swprintf_s(buffer, L"Game Over!\n\nFinal Score: %d\nHits: %d\nMisses: %d\nAccuracy: %d%%\n",
         m_score, m_hits, m_misses, accuracy);
 
-    MessageBox(m_hWnd, buffer, L"打地鼠游戏", MB_OK | MB_ICONINFORMATION);
+    MessageBox(m_hWnd, buffer, L"Whack-a-Mole", MB_OK | MB_ICONINFORMATION);
 }

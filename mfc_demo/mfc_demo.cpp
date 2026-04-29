@@ -26,12 +26,12 @@ struct ColorOption
 };
 
 ColorOption g_colorOptions[] = {
-    { RGB(0, 128, 0), L"绿色" },
-    { RGB(139, 69, 19), L"棕色" },
-    { RGB(70, 130, 180), L"蓝色" },
-    { RGB(210, 180, 140), L"米黄色" },
-    { RGB(255, 255, 255), L"白色" },
-    { RGB(220, 220, 220), L"灰色" }
+    { RGB(0, 128, 0), L"Green" },
+    { RGB(139, 69, 19), L"Brown" },
+    { RGB(70, 130, 180), L"Blue" },
+    { RGB(210, 180, 140), L"Beige" },
+    { RGB(255, 255, 255), L"White" },
+    { RGB(220, 220, 220), L"Gray" }
 };
 
 int g_colorOptionCount = sizeof(g_colorOptions) / sizeof(ColorOption);
@@ -139,7 +139,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             }
             else
             {
-                MessageBox(hWnd, L"游戏进行中，无法修改配置！", L"提示", MB_OK | MB_ICONWARNING);
+                MessageBox(hWnd, L"Game is running. Cannot change settings!", L"Warning", MB_OK | MB_ICONWARNING);
             }
             break;
 
@@ -150,7 +150,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             }
             else if (g_gameLogic.IsGameOver())
             {
-                int result = MessageBox(hWnd, L"游戏已结束，是否重新开始？", L"提示", MB_YESNO | MB_ICONQUESTION);
+                int result = MessageBox(hWnd, L"Game Over. Start new game?", L"Confirm", MB_YESNO | MB_ICONQUESTION);
                 if (result == IDYES)
                 {
                     g_gameLogic.ResetGame();
@@ -159,7 +159,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             }
             else
             {
-                MessageBox(hWnd, L"游戏已在进行中！", L"提示", MB_OK | MB_ICONINFORMATION);
+                MessageBox(hWnd, L"Game is already running!", L"Info", MB_OK | MB_ICONINFORMATION);
             }
             break;
 
@@ -170,7 +170,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         case IDM_EXIT:
             if (g_gameLogic.IsGameRunning())
             {
-                int result = MessageBox(hWnd, L"游戏进行中，确定要退出吗？", L"确认退出", MB_YESNO | MB_ICONQUESTION);
+                int result = MessageBox(hWnd, L"Game is running. Really quit?", L"Confirm Exit", MB_YESNO | MB_ICONQUESTION);
                 if (result == IDNO)
                 {
                     return 0;
